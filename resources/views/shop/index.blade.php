@@ -29,7 +29,7 @@
                         {{ $product->price }} افغانۍ
                     </p>
 
-                    <a href="#" class="shop-card-button">
+                    <a href="{{ route('products.show', $product->id) }}" class="shop-card-button">
                         جزیات وګورئ
                     </a>
 

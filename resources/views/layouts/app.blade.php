@@ -1,77 +1,100 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-    <title>الحمزة الیکترونیکي اسلحو تولیدي شرکت</title>
-    <meta name="description" content="الحمزة شرکت په افغانستان کې د پرمختللو دفاعي او اتوماتیک نظامي سیستمونو وړاندې کونکی دی.">
-    <meta name="keywords" content=" نظامي وسایل، خیبر۱۳۳، الیکترونیکي وسلې، افغانستان">
-    
-    <link rel="icon" href="{{ asset('images/logo.png')}}"/>
-    <link rel="stylesheet" href="{{ asset('css/homePageStyle.css')}}">
-    <link rel="stylesheet" href="{{ asset('css/products.css')}}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{{ config('app.name', 'Online Shop') }}</title>
+
+    <!-- Breeze CSS and JavaScript -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="{{ asset('css/homePageStyle.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/products.css') }}">
 
 </head>
 
 <body>
-    
-    
+
+    <!-- Your Online Shop Navbar -->
     <header>
         <div class="header-container">
-          <div id="logo-and-text">
-            <!-- <img src="{{ asset('images/logo.png')}} alt="د الحمزة شرکت لوګو" height="50" width="50"/> -->
-            <img src= "{{ asset('images/logo.png') }}" alt="logo of company" height="50" width="50"/> 
-            <p class="company-name">الحمزة امارتي د اسلحود تولید شرکت</p>
-            <!-- <img src="{{ asset('images/flag.jpg') }}" id="flagOfImarat" alt="flagOfImart"  width= "80" height="50"> -->
-          </div>
-      
-          <input type="checkbox" id="menu-toggle">
-          <label for="menu-toggle" class="menu-icon">☰</label>
-      
-          <nav aria-label="Main Navigation">
-            <ul>
-              <li><a href="/index" class="active">اصلي پاڼه</a></li>
-              <li><a href="/product">تولیدات</a></li>
-              <li><a href="/about">زموږ په اړه</a></li>
-              <li class="auth-links">
-                <a href="login" class="btn-login">ننوتل</a>
-                <a href="#" class="btn-register">نوی حساب</a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </header>
 
-        <main>
-            @yield('content')
-        </main>
-      <footer class="main-footer">
-        <div class="footer-container">
-      
-          <div class="footer-box">
-            <h3>اړیکه</h3>
-            <p>📍 کابل، افغانستان</p>
-            <p>📞 0700748864</p>
-            <p>📧 info@alhamza.com</p>
-          </div>
-      
-            <div class="footer-box">
-            <h3>ټولنیزې پاڼې</h3>
-            <div class="social-icons">
-              <a href="#">Facebook 📘 </a>
-              <a href="#">Twitter 🕊️</a>
-              <a href="#">Instagram 📸</a>
+            <div id="logo-and-text">
+                <img src="{{ asset('images/logo.png') }}"
+                     alt="Online Shop Logo"
+                     height="50"
+                     width="50">
+
+                <p class="company-name">الحمزه آنلاین پلورنځی</p>
             </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p>&copy 2026 الحمزة الیکترونیکي شرکت - ټول حقوق خوندي دي.</p>
-        </div>
-      </footer>
-      
-</body>
 
-    
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">☰</label>
+
+            <nav aria-label="Main Navigation">
+                <ul>
+                    <li><a href="{{ url('/') }}">کورپاڼه</a></li>
+                    <li><a href="{{ route('shop.index') }}">محصولات</a></li>
+                    <li><a href="{{ route('categories.index') }}">کتګورۍ</a></li>
+                    <li><a href="{{ url('/about') }}">زموږ په اړه</a></li>
+
+                    @guest
+                        <li class="auth-links">
+                            <a href="{{ route('login') }}" class="btn-login">ننوتل</a>
+                            <a href="{{ route('register') }}" class="btn-register">حساب جوړول</a>
+                        </li>
+                    @endguest
+
+                    @auth
+                        <a href="{{ route('profile.edit') }}" class="user-account">
+                            <span class="user-icon">👤</span>
+                            <span>{{ Auth::user()->name }}</span>
+                        </a>
+
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn-login">وتل</button>
+                            </form>
+                        </li>
+                    @endauth
+
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+        @yield('content')
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+
+            <div class="footer-box">
+                <h3>اړیکه</h3>
+                <p>📍 کابل، افغانستان</p>
+                <p>📧 info@example.com</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>زموږ په اړه</h3>
+                <p>زموږ په آنلاین پلورنځي کې د بېلابېلو محصولاتو پیرود وکړئ.</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 زموږ آنلاین پلورنځی - ټول حقوق خوندي دي.</p>
+        </div>
+    </footer>
+
+</body>
 </html>

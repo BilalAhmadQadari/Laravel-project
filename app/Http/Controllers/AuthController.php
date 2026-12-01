@@ -30,7 +30,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('products.index');
+        return redirect()->route('index');
     }
 
     public function loginForm()
@@ -48,7 +48,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->route('products.index');
+            return redirect()->route('index');
         }
 
         return back()->withErrors([

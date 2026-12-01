@@ -21,7 +21,8 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('products.create');
+        $categories = Category::all();
+        return view('products.create', compact('categories'));
         
     }
 
@@ -35,7 +36,8 @@ public function store(Request $request)
         'name' => 'required|string|max:100',
         'price' => 'required|numeric|min:0',
         'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-    ]);
+        'category_id' => 'nullable|exists:categories,id',
+        ]);
     
     $validated['image'] = $request->file('image')->store('product_images', 'public');
 
@@ -51,8 +53,8 @@ public function store(Request $request)
      */
     public function show(string $id)
     {
-        return view('products.show');
-        
+        $product = Product::findOrFail($id);
+        return view('products.show', compact('product'));
     }
 
     /**

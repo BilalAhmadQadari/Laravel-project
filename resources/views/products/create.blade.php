@@ -52,6 +52,17 @@
 				required>
 				</div>
 
+				<br><br>
+				<select name="category_id">
+					<option value="">Select Category</option>
+
+					@foreach($categories as $category)
+						<option value="{{ $category->id }}">
+							{{ $category->name }}
+						</option>
+					@endforeach
+				</select>
+
 				<button type="submit">Save Product</button>
 
 		</form>
