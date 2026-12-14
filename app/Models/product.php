@@ -10,6 +10,8 @@ class Product extends Model
         'name',
         'price',
         'image',
+        'category_id',
+        'description',
     ];
 
     public function category()

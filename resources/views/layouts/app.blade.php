@@ -39,7 +39,7 @@
                 <ul>
                     <li><a href="{{ url('/') }}">کورپاڼه</a></li>
                     <li><a href="{{ route('shop.index') }}">محصولات</a></li>
-                    <li><a href="{{ route('categories.index') }}">کتګورۍ</a></li>
+                    <li><a href="{{ route('admin.categories.index') }}">کتګورۍ</a></li>
                     <li><a href="{{ url('/about') }}">زموږ په اړه</a></li>
 
                     @guest

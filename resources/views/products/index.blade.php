@@ -10,7 +10,7 @@
     		<p>{{ session('success') }}</p>
 			@endif
 			
-			<a href="{{ route('products.create') }}">
+			<a href="{{ route('admin.products.create') }}">
 				<button type="button">Add Product</button>
 			</a>
 			<form action="{{ route('logout') }}" method="POST">
@@ -48,12 +48,12 @@
 									No Image
 								@endif
 							</td>
-							<td><a href="{{ route('products.edit', $product->id) }}">
+							<td><a href="{{ route('admin.products.edit', $product->id) }}">
         						Edit
    								</a>
 							</td>
 							<td>
-								<form action="{{ route('products.destroy', $product->id) }}" method="POST">
+								<form action="{{ route('admin.products.destroy', $product->id) }}" method="POST">
 									@csrf
 									@method('DELETE')
 									<button type="submit">Delete</button>

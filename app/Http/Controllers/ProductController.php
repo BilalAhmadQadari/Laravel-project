@@ -53,10 +53,16 @@ public function store(Request $request)
      */
     public function show(string $id)
     {
-        $product = Product::findOrFail($id);
-        return view('products.show', compact('product'));
-    }
+        $product = Product::with('category')->findOrFail($id);
 
+        $related = Product::where('category_id', $product->category_id)
+            ->where('id', '!=', $product->id)
+            ->latest()
+            ->take(8)
+            ->get();
+
+        return view('products.show', compact('product', 'related'));
+    }
     /**
      * Show the form for editing the specified resource.
      */

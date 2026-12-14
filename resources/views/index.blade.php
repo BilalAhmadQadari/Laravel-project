@@ -204,5 +204,31 @@
     </section>
 
 </main>
+{{-- Floating AI Assistant (iframe-based) --}}
+<button type="button" class="ai-float-launcher" id="aiLauncher" aria-label="Open AI Assistant">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+</button>
 
+<div class="ai-float-panel" id="aiPanel">
+    <iframe id="aiFrame" src="{{ route('groq.index') }}" title="AI Assistant"></iframe>
+</div>
+
+<link rel="stylesheet" href="{{ asset('css/ai-assistant.css') }}">
+
+<script>
+(function () {
+    const launcher = document.getElementById('aiLauncher');
+    const panel    = document.getElementById('aiPanel');
+    launcher.addEventListener('click', function () {
+        panel.classList.toggle('is-open');
+    });
+    // close when iframe posts a message (optional)
+    window.addEventListener('message', function (e) {
+        if (e.data === 'ai-close') panel.classList.remove('is-open');
+    });
+})();
+</script>
 @endsection

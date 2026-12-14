@@ -185,7 +185,7 @@
                     @endif
                 </header>
 
-                @if ($recentOrders->isEmpty())
+                @if ($orders->isEmpty())
                     <div class="admin-empty">
                         <i class="fa-regular fa-folder-open"></i>
                         <p>No orders yet.</p>
@@ -206,7 +206,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($recentOrders as $order)
+            @foreach ($orders as $order)
                 <tr>
                     <td><span class="admin-order-id">#{{ $order->id }}</span></td>
 

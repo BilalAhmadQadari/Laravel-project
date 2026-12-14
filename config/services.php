@@ -13,6 +13,10 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+    'groq' => [
+    'key' => env('GROQ_API_KEY'),
+    'url' => 'https://api.groq.com/openai/v1/chat/completions'
+    ],
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
