@@ -42,9 +42,8 @@ Route::get('/dashboard', function () {
 // ==========================================
 
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
-Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
-Route::get('/products', [ProductController::class, 'index'])->name('products.index');
-
+Route::get('/products/{product}', [ProductController::class, 'show'])
+    ->name('products.show');
 // ==========================================
 // Admin Routes
 // ==========================================
@@ -59,14 +58,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
     // Products
-    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
-    Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
-    Route::post('/products', [ProductController::class, 'store'])->name('products.store');
-    Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
-    Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
-    Route::patch('/products/{product}', [ProductController::class, 'update'])->name('products.update');
-    Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
-
+    // Products Management
+    Route::resource('products', ProductController::class)
+    ->except(['show']);
     // Users
     Route::resource('users', UserController::class);
 

@@ -1,56 +1,53 @@
 <?php
-namespace App\Models;
+
 namespace App\Http\Controllers;
+
 use App\Models\Product;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Display all products (Admin)
     public function index()
     {
-        $products = Product::all();
+        $products = Product::with('category')->latest()->get();
+
         return view('products.index', compact('products'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Show Add Product form
     public function create()
     {
         $categories = Category::all();
+
         return view('products.create', compact('categories'));
-        
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-   
-public function store(Request $request)
-{
-    $validated = $request->validate([
-        'name' => 'required|string|max:100',
-        'price' => 'required|numeric|min:0',
-        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-        'category_id' => 'nullable|exists:categories,id',
+    // Save new product
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name'        => 'required|string|max:100',
+            'price'       => 'required|numeric|min:0',
+            'description' => 'nullable|string',
+            'category_id' => 'nullable|exists:categories,id',
+            'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
-    
-    $validated['image'] = $request->file('image')->store('product_images', 'public');
 
-    Product::create($validated);
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')
+                ->store('products', 'public');
+        }
 
-    return redirect()->route('products.index')
-        ->with('success', 'Product added successfully!');
-}
+        Product::create($validated);
 
+        return redirect()->route('admin.products.index')
+            ->with('success', 'Product added successfully!');
+    }
 
-    /**
-     * Display the specified resource.
-     */
+    // Show public product details
     public function show(string $id)
     {
         $product = Product::with('category')->findOrFail($id);
@@ -63,53 +60,54 @@ public function store(Request $request)
 
         return view('products.show', compact('product', 'related'));
     }
-    /**
-     * Show the form for editing the specified resource.
-     */
+
+    // Show Edit Product form
     public function edit(Product $product)
     {
-        return view('products.edit', compact('product'));
-    }
-    
+        $categories = Category::all();
 
-    /**
-     * Update the specified resource in storage.
-     */
-     public function update(Request $request, Product $product)
+        return view('products.edit', compact('product', 'categories'));
+    }
+
+    // Update existing product
+    public function update(Request $request, Product $product)
     {
         $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'price' => 'required|numeric|min:0',
-        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'name'        => 'required|string|max:100',
+            'price'       => 'required|numeric|min:0',
+            'description' => 'nullable|string',
+            'category_id' => 'nullable|exists:categories,id',
+            'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
-        $newImage = $request->file('image')->store('products', 'public');
-        if ($product->image) {
-            Storage::disk('public')->delete($product->image);
-        }
-        $validated['image'] = $newImage;
 
-        }else {
-            unset($validated['image']);
+            $newImage = $request->file('image')
+                ->store('products', 'public');
+
+            if ($product->image) {
+                Storage::disk('public')->delete($product->image);
+            }
+
+            $validated['image'] = $newImage;
         }
 
         $product->update($validated);
 
-        return redirect()->route('products.index')
-        ->with('success', 'Product updated successfully!');
-
+        return redirect()->route('admin.products.index')
+            ->with('success', 'Product updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    // Delete product
+    public function destroy(Product $product)
     {
-        $product = Product::findOrFail($id);
+        if ($product->image) {
+            Storage::disk('public')->delete($product->image);
+        }
+
         $product->delete();
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Product deleted successfully!');
     }
 }

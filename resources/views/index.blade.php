@@ -33,7 +33,7 @@
 
                         <div class="hero-buttons">
 
-                            <a href="{{ route('products.index') }}"
+                            <a href="{{ route('shop.index') }}"
                                class="hero-btn">
                                 همدا اوس پیرود وکړئ
                             </a>
@@ -75,7 +75,7 @@
 
                             <p>ستاسو پیرود، زموږ اسانتیا</p>
 
-                            <div class="shopping-line"></div>
+                            <div class="shopping-line">/////</div>
                             <div class="shopping-line short"></div>
 
                         </div>
@@ -126,7 +126,7 @@
                     </p>
                 </div>
 
-                <a href="{{ route('products.index') }}"
+                <a href="{{ route('shop.index') }}"
                    class="view-all-btn">
                     ټول محصولات وګورئ ←
                 </a>
@@ -176,7 +176,7 @@
                                     افغانۍ
                                 </p>
 
-                                <a href="{{ route('products.index') }}"
+                                <a href="{{ route('shop.index') }}"
                                    class="product-buy-btn">
                                     محصول وګورئ
                                 </a>
