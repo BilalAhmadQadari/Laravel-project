@@ -5,7 +5,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="{{ asset('css/admin-dashboard.css') }}">
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 @section('content')
 <div class="admin-shell">
 
@@ -62,6 +62,10 @@
                 <i class="fa-solid fa-cart-shopping"></i><span>Purchases</span>
             </a>
             @endif
+
+            <a href="{{ route('admin.reports.orders') }}" class="report-btn">
+                📊 Generate Reports
+            </a>
             @if (Route::has('admin.settings.index'))
             <a href="{{ route('admin.settings.index') }}"
                class="admin-nav__item {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">
@@ -173,6 +177,116 @@
                 </div>
             </article>
         </section>
+
+
+        
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    .charts-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin: 25px 0;
+    }
+
+    .chart-card {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+        min-width: 0;
+    }
+
+    .chart-card h3 {
+        margin-bottom: 20px;
+        color: #1e293b;
+    }
+
+    .chart-wrapper {
+        position: relative;
+        height: 300px;
+    }
+
+    @media(max-width: 768px) {
+        .charts-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="charts-container">
+
+    <div class="chart-card">
+        <h3>Completed Sales - Last 7 Days</h3>
+        <div class="chart-wrapper">
+            <canvas id="salesChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>Completed Sales by Category</h3>
+        <div class="chart-wrapper">
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const salesLabels = @json($salesLabels);
+    const salesValues = @json($salesValues);
+
+    const categoryLabels = @json($categoryLabels);
+    const categoryValues = @json($categoryValues);
+
+    if (typeof Chart === 'undefined') {
+        console.error('Chart.js is not loaded!');
+        return;
+    }
+
+    new Chart(document.getElementById('salesChart'), {
+        type: 'line',
+        data: {
+            labels: salesLabels,
+            datasets: [{
+                label: 'Sales',
+                data: salesValues,
+                borderColor: '#2563eb',
+                backgroundColor: 'rgba(37,99,235,0.15)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'bar',
+        data: {
+            labels: categoryLabels,
+            datasets: [{
+                label: 'Completed Sales',
+                data: categoryValues,
+                backgroundColor: '#16a34a'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+});
+</script>
+
+
 
         {{-- Recent orders + quick actions --}}
         <section class="admin-grid">
