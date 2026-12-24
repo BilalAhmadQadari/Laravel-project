@@ -9,12 +9,12 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        // return view('users.index');
-        return "this is index page of user";
-        
-    }
+  public function index()
+{
+    $users = \App\Models\User::latest()->get();
+
+    return view('users.index', compact('users'));
+}
 
     /**
      * Show the form for creating a new resource.

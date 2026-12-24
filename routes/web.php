@@ -83,6 +83,17 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
     
+    //users
+
+    Route::patch('/users/{user}/make-admin', [UserController::class, 'makeAdmin'])
+    ->name('users.makeAdmin');
+
+    Route::patch('/users/{user}/revoke-admin', [UserController::class, 'revokeAdmin'])
+        ->name('users.revokeAdmin');
+
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])
+        ->name('users.destroy');
+
     // reports
     Route::get('/reports/orders', [OrderReportController::class, 'index'])
     ->name('reports.orders');

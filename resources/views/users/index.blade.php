@@ -1,12 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>products</title>
-</head>
-<body>
-    <h1>This page shows all products</h1>
-    <h1>UserController</h1>
-</body>
-</html>
+<h1>User Management</h1>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach($users as $user)
+        <tr>
+            <td>{{ $user->name }}</td>
+            <td>{{ $user->email }}</td>
+            <td>{{ $user->role }}</td>
+            <td>
+                @if($user->role == 'customer')
+                    <form action="{{ route('users.makeAdmin', $user->id) }}" method="POST">
+                        @csrf
+                        @patch
+                    </form>
+                @endif
+            </td>
+        </tr>
+    @endforeach
+</table>
